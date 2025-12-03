@@ -1,0 +1,35 @@
+using System;  
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Name: ");  // แสดงข้อความถามชื่อ
+        string name = Console.ReadLine();  // รับชื่อที่ผู้ใช้พิมพ์
+
+        string gender;  // สร้างตัวแปรเก็บเพศ
+        do
+        {
+            Console.Write("Gender (M/F): ");  // ถามเพศ M หรือ F
+            gender = Console.ReadLine();  // รับค่าที่ผู้ใช้พิมพ์
+            if (gender != "M" && gender != "F")  // ถ้าไม่ใช่ M หรือ F
+                Console.WriteLine("Please enter only M or F.");  // เตือนให้กรอกใหม่
+        } while (gender != "M" && gender != "F");  // ทำซ้ำจนกรอกถูก
+
+        Console.Write("Weight (kg): ");  // ถามน้ำหนัก
+        double weight = double.Parse(Console.ReadLine());  // รับน้ำหนักและแปลงเป็นตัวเลข
+
+        Console.Write("Height (m): ");  // ถามส่วนสูง
+        double height = double.Parse(Console.ReadLine());  // รับส่วนสูงและแปลงเป็นตัวเลข
+
+        double bmi = weight / (height * height);  // คำนวณ BMI
+
+        // แสดงผลลัพธ์ ชื่อ เพศ BMI
+        Console.WriteLine($"\n----- RESULT -----\nName: {name}\nGender: {(gender=="M"?"Male":"Female")}\nBMI: {bmi:0.00}");
+
+        // แปลผล BMI
+        if (bmi < 18.5) Console.WriteLine("Underweight");  
+        else if (bmi < 25) Console.WriteLine("Normal weight");  
+        else if (bmi < 30) Console.WriteLine("Overweight");  
+        else Console.WriteLine("Obesity"); 
+    }
+}
